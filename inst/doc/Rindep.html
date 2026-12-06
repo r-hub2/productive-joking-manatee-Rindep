@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>Rindep</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Rindep</h1>
+
+
+
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">library</span>(Rindep)</span></code></pre></div>
+<p>Rindep brings together a number of standard tests for independence of
+two data sets. It finds the p values by permutation and it can find an
+adjusted p value if several tests are run simultaneously. It finds the
+power of the tests against a defined alternative. It includes a set of
+case studies to compare their power, and to compare a new test with the
+included ones.</p>
+<p>Rindep is one of a suite of packages that include Rgof
+(goodness-of-fit tests for univariate data), R2sample (non-parametric
+two-sample tests for univariate data), MDgof (goodness-of-fit tests for
+multivariate data) and MD2sample (non-parametric two-sample tests for
+multivariate data). All packages feature a common user-interface, so
+once a user has learned one they should be able to use the others
+easily. Rindep includes methods for both univariate and multivariate
+data, so it also “MDindep”.</p>
+<p>The data can be</p>
+<ul>
+<li>continuous, with x and y each one-dimensional (bivariate data) or of
+any dimension (multivariate data),</li>
+<li>discrete (ordinal), with x and y one-dimensional, given either as
+two vectors or as a two-way table of counts.</li>
+</ul>
+<p>To keep the run times of this vignette short the numbers of
+permutations and of simulation runs are much smaller than they should be
+in practice, and only one core is used.</p>
+<div id="the-methods" class="section level2">
+<h2>The methods</h2>
+<p><code>method_info()</code> lists the methods, with a reference for
+each and the routine of another package (or a direct calculation) that
+its implementation was checked against:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a>mi <span class="ot">&lt;-</span> <span class="fu">method_info</span>(<span class="at">discrete =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a>mi[, <span class="fu">c</span>(<span class="st">&quot;code&quot;</span>, <span class="st">&quot;dimensions&quot;</span>, <span class="st">&quot;name&quot;</span>, <span class="st">&quot;time&quot;</span>)]</span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a><span class="co">#&gt;         code   dimensions</span></span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a><span class="co">#&gt; 1    Pearson    bivariate</span></span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a><span class="co">#&gt; 2   Spearman    bivariate</span></span>
+<span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a><span class="co">#&gt; 3    Kendall    bivariate</span></span>
+<span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a><span class="co">#&gt; 4  Hoeffding    bivariate</span></span>
+<span id="cb2-8"><a href="#cb2-8" tabindex="-1"></a><span class="co">#&gt; 5        BKR    bivariate</span></span>
+<span id="cb2-9"><a href="#cb2-9" tabindex="-1"></a><span class="co">#&gt; 6    TauStar    bivariate</span></span>
+<span id="cb2-10"><a href="#cb2-10" tabindex="-1"></a><span class="co">#&gt; 7        CvM    bivariate</span></span>
+<span id="cb2-11"><a href="#cb2-11" tabindex="-1"></a><span class="co">#&gt; 8         KS    bivariate</span></span>
+<span id="cb2-12"><a href="#cb2-12" tabindex="-1"></a><span class="co">#&gt; 9         xi    bivariate</span></span>
+<span id="cb2-13"><a href="#cb2-13" tabindex="-1"></a><span class="co">#&gt; 10        RV multivariate</span></span>
+<span id="cb2-14"><a href="#cb2-14" tabindex="-1"></a><span class="co">#&gt; 11      dCor          any</span></span>
+<span id="cb2-15"><a href="#cb2-15" tabindex="-1"></a><span class="co">#&gt; 12      HSIC          any</span></span>
+<span id="cb2-16"><a href="#cb2-16" tabindex="-1"></a><span class="co">#&gt; 13       HHG          any</span></span>
+<span id="cb2-17"><a href="#cb2-17" tabindex="-1"></a><span class="co">#&gt; 14      Ball          any</span></span>
+<span id="cb2-18"><a href="#cb2-18" tabindex="-1"></a><span class="co">#&gt; 15        MI          any</span></span>
+<span id="cb2-19"><a href="#cb2-19" tabindex="-1"></a><span class="co">#&gt;                                                                                          name</span></span>
+<span id="cb2-20"><a href="#cb2-20" tabindex="-1"></a><span class="co">#&gt; 1                                                        Pearson correlation (absolute value)</span></span>
+<span id="cb2-21"><a href="#cb2-21" tabindex="-1"></a><span class="co">#&gt; 2                                                  Spearman rank correlation (absolute value)</span></span>
+<span id="cb2-22"><a href="#cb2-22" tabindex="-1"></a><span class="co">#&gt; 3                                                              Kendall&#39;s tau (absolute value)</span></span>
+<span id="cb2-23"><a href="#cb2-23" tabindex="-1"></a><span class="co">#&gt; 4                                                                               Hoeffding&#39;s D</span></span>
+<span id="cb2-24"><a href="#cb2-24" tabindex="-1"></a><span class="co">#&gt; 5                                                                      Blum-Kiefer-Rosenblatt</span></span>
+<span id="cb2-25"><a href="#cb2-25" tabindex="-1"></a><span class="co">#&gt; 6                                                          Bergsma-Dassios sign covariance t*</span></span>
+<span id="cb2-26"><a href="#cb2-26" tabindex="-1"></a><span class="co">#&gt; 7              Cramer-von Mises distance of the empirical copula from the independence copula</span></span>
+<span id="cb2-27"><a href="#cb2-27" tabindex="-1"></a><span class="co">#&gt; 8            Kolmogorov-Smirnov distance of the empirical copula from the independence copula</span></span>
+<span id="cb2-28"><a href="#cb2-28" tabindex="-1"></a><span class="co">#&gt; 9                                          Chatterjee&#39;s xi, the larger of xi(x,y) and xi(y,x)</span></span>
+<span id="cb2-29"><a href="#cb2-29" tabindex="-1"></a><span class="co">#&gt; 10                                                                             RV coefficient</span></span>
+<span id="cb2-30"><a href="#cb2-30" tabindex="-1"></a><span class="co">#&gt; 11                                                                       Distance correlation</span></span>
+<span id="cb2-31"><a href="#cb2-31" tabindex="-1"></a><span class="co">#&gt; 12 Hilbert-Schmidt independence criterion, Gaussian kernels with median distance as bandwidth</span></span>
+<span id="cb2-32"><a href="#cb2-32" tabindex="-1"></a><span class="co">#&gt; 13                                                                      Heller-Heller-Gorfine</span></span>
+<span id="cb2-33"><a href="#cb2-33" tabindex="-1"></a><span class="co">#&gt; 14                                               Squared ball covariance with constant weight</span></span>
+<span id="cb2-34"><a href="#cb2-34" tabindex="-1"></a><span class="co">#&gt; 15                      Mutual information, Kraskov-Stoegbauer-Grassberger estimator with k=5</span></span>
+<span id="cb2-35"><a href="#cb2-35" tabindex="-1"></a><span class="co">#&gt;            time</span></span>
+<span id="cb2-36"><a href="#cb2-36" tabindex="-1"></a><span class="co">#&gt; 1          O(n)</span></span>
+<span id="cb2-37"><a href="#cb2-37" tabindex="-1"></a><span class="co">#&gt; 2          O(n)</span></span>
+<span id="cb2-38"><a href="#cb2-38" tabindex="-1"></a><span class="co">#&gt; 3    O(n log n)</span></span>
+<span id="cb2-39"><a href="#cb2-39" tabindex="-1"></a><span class="co">#&gt; 4    O(n log n)</span></span>
+<span id="cb2-40"><a href="#cb2-40" tabindex="-1"></a><span class="co">#&gt; 5    O(n log n)</span></span>
+<span id="cb2-41"><a href="#cb2-41" tabindex="-1"></a><span class="co">#&gt; 6        O(n^2)</span></span>
+<span id="cb2-42"><a href="#cb2-42" tabindex="-1"></a><span class="co">#&gt; 7    O(n log n)</span></span>
+<span id="cb2-43"><a href="#cb2-43" tabindex="-1"></a><span class="co">#&gt; 8        O(n^2)</span></span>
+<span id="cb2-44"><a href="#cb2-44" tabindex="-1"></a><span class="co">#&gt; 9          O(n)</span></span>
+<span id="cb2-45"><a href="#cb2-45" tabindex="-1"></a><span class="co">#&gt; 10     O(n p q)</span></span>
+<span id="cb2-46"><a href="#cb2-46" tabindex="-1"></a><span class="co">#&gt; 11       O(n^2)</span></span>
+<span id="cb2-47"><a href="#cb2-47" tabindex="-1"></a><span class="co">#&gt; 12       O(n^2)</span></span>
+<span id="cb2-48"><a href="#cb2-48" tabindex="-1"></a><span class="co">#&gt; 13 O(n^2 log n)</span></span>
+<span id="cb2-49"><a href="#cb2-49" tabindex="-1"></a><span class="co">#&gt; 14 O(n^2 log n)</span></span>
+<span id="cb2-50"><a href="#cb2-50" tabindex="-1"></a><span class="co">#&gt; 15       O(n^2)</span></span></code></pre></div>
+<p>The column <code>time</code> gives the time needed for one evaluation
+of the test statistic, that is for each permutation. For large data sets
+HHG and Ball are much slower than the other methods, and for sample
+sizes above 5000 the default <code>doMethods = &quot;all&quot;</code> leaves them
+out. They can still be included explicitly.</p>
+</div>
+<div id="testing-independence" class="section level2">
+<h2>Testing independence</h2>
+<div id="continuous-data" class="section level3">
+<h3>Continuous data</h3>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">111</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">runif</span>(<span class="dv">100</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a>y <span class="ot">&lt;-</span> (x <span class="sc">-</span> <span class="fl">0.5</span>)<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">100</span>, <span class="dv">0</span>, <span class="fl">0.1</span>)</span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a><span class="fu">indep_test</span>(x, y, <span class="at">B =</span> <span class="dv">1000</span>, <span class="at">maxProcessor =</span> <span class="dv">1</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a><span class="co">#&gt; Rindep tests of independence</span></span>
+<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a><span class="co">#&gt; n = 100  | dim x = 1  | dim y = 1  | B = 1000 </span></span>
+<span id="cb3-8"><a href="#cb3-8" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb3-9"><a href="#cb3-9" tabindex="-1"></a><span class="co">#&gt;     method statistic p.value</span></span>
+<span id="cb3-10"><a href="#cb3-10" tabindex="-1"></a><span class="co">#&gt;    Pearson    0.1089  0.2607</span></span>
+<span id="cb3-11"><a href="#cb3-11" tabindex="-1"></a><span class="co">#&gt;   Spearman    0.0743  0.4336</span></span>
+<span id="cb3-12"><a href="#cb3-12" tabindex="-1"></a><span class="co">#&gt;    Kendall   0.05657  0.3806</span></span>
+<span id="cb3-13"><a href="#cb3-13" tabindex="-1"></a><span class="co">#&gt;  Hoeffding   0.03715  0.0030</span></span>
+<span id="cb3-14"><a href="#cb3-14" tabindex="-1"></a><span class="co">#&gt;        BKR      0.14  0.0020</span></span>
+<span id="cb3-15"><a href="#cb3-15" tabindex="-1"></a><span class="co">#&gt;    TauStar   0.03983  0.0030</span></span>
+<span id="cb3-16"><a href="#cb3-16" tabindex="-1"></a><span class="co">#&gt;        CvM    0.1345  0.0030</span></span>
+<span id="cb3-17"><a href="#cb3-17" tabindex="-1"></a><span class="co">#&gt;         KS     0.928  0.0060</span></span>
+<span id="cb3-18"><a href="#cb3-18" tabindex="-1"></a><span class="co">#&gt;         xi    0.1824  0.0020</span></span>
+<span id="cb3-19"><a href="#cb3-19" tabindex="-1"></a><span class="co">#&gt;       dCor    0.3785  0.0010</span></span>
+<span id="cb3-20"><a href="#cb3-20" tabindex="-1"></a><span class="co">#&gt;       HSIC     1.524  0.0010</span></span>
+<span id="cb3-21"><a href="#cb3-21" tabindex="-1"></a><span class="co">#&gt;        HHG     48610  0.0010</span></span>
+<span id="cb3-22"><a href="#cb3-22" tabindex="-1"></a><span class="co">#&gt;       Ball  0.001717  0.0010</span></span>
+<span id="cb3-23"><a href="#cb3-23" tabindex="-1"></a><span class="co">#&gt;         MI    0.2957  0.0010</span></span></code></pre></div>
+<p>A dependence like this one, which is not monotone, is missed by the
+correlation coefficients but found by most of the other methods.</p>
+<p>If x or y is a matrix the multivariate methods are used:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">rnorm</span>(<span class="dv">200</span>), <span class="dv">100</span>, <span class="dv">2</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="fu">cbind</span>(x[, <span class="dv">1</span>]<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">100</span>), <span class="fu">rnorm</span>(<span class="dv">100</span>))</span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a><span class="fu">indep_test</span>(x, y, <span class="at">B =</span> <span class="dv">1000</span>, <span class="at">maxProcessor =</span> <span class="dv">1</span>)</span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a><span class="co">#&gt; Rindep tests of independence</span></span>
+<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a><span class="co">#&gt; n = 100  | dim x = 2  | dim y = 2  | B = 1000 </span></span>
+<span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb4-8"><a href="#cb4-8" tabindex="-1"></a><span class="co">#&gt;  method statistic p.value</span></span>
+<span id="cb4-9"><a href="#cb4-9" tabindex="-1"></a><span class="co">#&gt;      RV   0.04453  0.0709</span></span>
+<span id="cb4-10"><a href="#cb4-10" tabindex="-1"></a><span class="co">#&gt;    dCor     0.356  0.0020</span></span>
+<span id="cb4-11"><a href="#cb4-11" tabindex="-1"></a><span class="co">#&gt;    HSIC    0.4048  0.0030</span></span>
+<span id="cb4-12"><a href="#cb4-12" tabindex="-1"></a><span class="co">#&gt;     HHG     21280  0.0010</span></span>
+<span id="cb4-13"><a href="#cb4-13" tabindex="-1"></a><span class="co">#&gt;    Ball 0.0006322  0.0030</span></span>
+<span id="cb4-14"><a href="#cb4-14" tabindex="-1"></a><span class="co">#&gt;      MI    0.1921  0.0010</span></span></code></pre></div>
+<p>A subset of the methods can be chosen with
+<code>doMethods</code>:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="fu">indep_test</span>(x, y, <span class="at">B =</span> <span class="dv">1000</span>, <span class="at">maxProcessor =</span> <span class="dv">1</span>, <span class="at">doMethods =</span> <span class="fu">c</span>(<span class="st">&quot;dCor&quot;</span>, <span class="st">&quot;HHG&quot;</span>))</span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a><span class="co">#&gt; Rindep tests of independence</span></span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a><span class="co">#&gt; n = 100  | dim x = 2  | dim y = 2  | B = 1000 </span></span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a><span class="co">#&gt;  method statistic p.value</span></span>
+<span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a><span class="co">#&gt;    dCor     0.356   0.003</span></span>
+<span id="cb5-8"><a href="#cb5-8" tabindex="-1"></a><span class="co">#&gt;     HHG     21280   0.001</span></span></code></pre></div>
+</div>
+<div id="discrete-data" class="section level3">
+<h3>Discrete data</h3>
+<p>For discrete data either use <code>discrete = TRUE</code>, or give
+the data as a two-way table of counts. In a table the values of x and y
+are taken from the row and column names:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>, <span class="dv">200</span>, <span class="at">replace =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="fu">rpois</span>(<span class="dv">200</span>, <span class="dv">1</span> <span class="sc">+</span> (x <span class="sc">-</span> <span class="dv">3</span>)<span class="sc">^</span><span class="dv">2</span><span class="sc">/</span><span class="dv">4</span>)</span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a><span class="fu">indep_test</span>(<span class="fu">table</span>(x, y), <span class="at">B =</span> <span class="dv">1000</span>, <span class="at">maxProcessor =</span> <span class="dv">1</span>)</span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a><span class="co">#&gt; Rindep tests of independence</span></span>
+<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a><span class="co">#&gt; n = 200  | discrete data, table 5 x 8  | B = 1000 </span></span>
+<span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a><span class="co">#&gt;     method statistic p.value</span></span>
+<span id="cb6-9"><a href="#cb6-9" tabindex="-1"></a><span class="co">#&gt;    Pearson    0.1554  0.0260</span></span>
+<span id="cb6-10"><a href="#cb6-10" tabindex="-1"></a><span class="co">#&gt;   Spearman    0.1342  0.0549</span></span>
+<span id="cb6-11"><a href="#cb6-11" tabindex="-1"></a><span class="co">#&gt;    Kendall    0.1082  0.0589</span></span>
+<span id="cb6-12"><a href="#cb6-12" tabindex="-1"></a><span class="co">#&gt;  Hoeffding  0.009292  0.0020</span></span>
+<span id="cb6-13"><a href="#cb6-13" tabindex="-1"></a><span class="co">#&gt;        BKR    0.1682  0.0020</span></span>
+<span id="cb6-14"><a href="#cb6-14" tabindex="-1"></a><span class="co">#&gt;        CvM    0.1539  0.0020</span></span>
+<span id="cb6-15"><a href="#cb6-15" tabindex="-1"></a><span class="co">#&gt;       dCor     0.254  0.0010</span></span>
+<span id="cb6-16"><a href="#cb6-16" tabindex="-1"></a><span class="co">#&gt;        HHG    162300  0.0010</span></span>
+<span id="cb6-17"><a href="#cb6-17" tabindex="-1"></a><span class="co">#&gt;  ChiSquare     56.92  0.0010</span></span>
+<span id="cb6-18"><a href="#cb6-18" tabindex="-1"></a><span class="co">#&gt;          G     59.94  0.0010</span></span></code></pre></div>
+<p>The permuted data sets are then random tables with the observed
+margins.</p>
+</div>
+<div id="combining-several-tests" class="section level3">
+<h3>Combining several tests</h3>
+<p>No test is best for all types of dependence.
+<code>indep_test_adjusted_pvalue()</code> runs a small set of tests,
+chosen from the power studies so that for each case study one of them
+has good power, and finds the p value of the combined test that rejects
+if the smallest of the individual p values is small:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">runif</span>(<span class="dv">100</span>)</span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a>y <span class="ot">&lt;-</span> (x <span class="sc">-</span> <span class="fl">0.5</span>)<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">100</span>, <span class="dv">0</span>, <span class="fl">0.1</span>)</span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a>out <span class="ot">&lt;-</span> <span class="fu">indep_test_adjusted_pvalue</span>(x, y, <span class="at">B =</span> <span class="fu">c</span>(<span class="dv">500</span>, <span class="dv">500</span>), <span class="at">maxProcessor =</span> <span class="dv">1</span>)</span>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a><span class="co">#&gt; p values of individual tests:</span></span>
+<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a><span class="co">#&gt; xi: 0.002</span></span>
+<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a><span class="co">#&gt; dCor: 0.002</span></span>
+<span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a><span class="co">#&gt; HHG: 0.002</span></span>
+<span id="cb7-8"><a href="#cb7-8" tabindex="-1"></a><span class="co">#&gt; MI: 0.002</span></span>
+<span id="cb7-9"><a href="#cb7-9" tabindex="-1"></a><span class="co">#&gt; adjusted p value of combined tests: 0.018</span></span></code></pre></div>
+</div>
+</div>
+<div id="adding-a-new-test" class="section level2">
+<h2>Adding a new test</h2>
+<p>A new test is given as a routine <code>TS</code> with arguments x and
+y (matrices), and possibly a list <code>TSextra</code>. It returns a
+named vector of test statistics, with large values indicating
+dependence. For example, a test based on Spearman’s rank correlation of
+the squares:</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a>TS <span class="ot">&lt;-</span> <span class="cf">function</span>(x, y) <span class="fu">c</span>(<span class="at">SpearmanSq =</span> <span class="fu">abs</span>(<span class="fu">cor</span>(x[, <span class="dv">1</span>]<span class="sc">^</span><span class="dv">2</span>, y[, <span class="dv">1</span>]<span class="sc">^</span><span class="dv">2</span>, <span class="at">method =</span> <span class="st">&quot;spearman&quot;</span>)))</span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a><span class="fu">indep_test</span>(x, y, <span class="at">TS =</span> TS, <span class="at">B =</span> <span class="dv">1000</span>, <span class="at">maxProcessor =</span> <span class="dv">1</span>)</span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a><span class="co">#&gt; Rindep tests of independence</span></span>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a><span class="co">#&gt; n = 100  | dim x = 1  | dim y = 1  | B = 1000 </span></span>
+<span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a><span class="co">#&gt;      method statistic p.value</span></span>
+<span id="cb8-8"><a href="#cb8-8" tabindex="-1"></a><span class="co">#&gt;  SpearmanSq    0.2157   0.029</span></span></code></pre></div>
+<p>The p values are again found by permutation, so the new test is valid
+without any knowledge of the null distribution of its statistic.</p>
+</div>
+<div id="power" class="section level2">
+<h2>Power</h2>
+<p><code>indep_power()</code> estimates the power of the tests for data
+generated by a routine <code>f</code>, which returns a list with x and y
+(or, for discrete data, a table). The parameters of <code>f</code> are
+passed after it:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a>f <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">a =</span> <span class="dv">0</span>) {</span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a>  x <span class="ot">&lt;-</span> <span class="fu">runif</span>(<span class="dv">100</span>)</span>
+<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a>  <span class="fu">list</span>(<span class="at">x =</span> x, <span class="at">y =</span> a<span class="sc">*</span>(x <span class="sc">-</span> <span class="fl">0.5</span>)<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">100</span>, <span class="dv">0</span>, <span class="fl">0.1</span>))</span>
+<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a>}</span>
+<span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a>pwr <span class="ot">&lt;-</span> <span class="fu">indep_power</span>(f, <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.15</span>, <span class="fl">0.3</span>), <span class="at">B =</span> <span class="dv">100</span>, <span class="at">maxProcessor =</span> <span class="dv">1</span>,</span>
+<span id="cb9-6"><a href="#cb9-6" tabindex="-1"></a>                   <span class="at">doMethods =</span> <span class="fu">c</span>(<span class="st">&quot;Pearson&quot;</span>, <span class="st">&quot;Hoeffding&quot;</span>, <span class="st">&quot;dCor&quot;</span>, <span class="st">&quot;HHG&quot;</span>, <span class="st">&quot;MI&quot;</span>))</span>
+<span id="cb9-7"><a href="#cb9-7" tabindex="-1"></a>pwr</span>
+<span id="cb9-8"><a href="#cb9-8" tabindex="-1"></a><span class="co">#&gt;      Pearson Hoeffding dCor  HHG   MI</span></span>
+<span id="cb9-9"><a href="#cb9-9" tabindex="-1"></a><span class="co">#&gt; 0       0.04      0.03 0.03 0.03 0.07</span></span>
+<span id="cb9-10"><a href="#cb9-10" tabindex="-1"></a><span class="co">#&gt; 0.15    0.04      0.06 0.04 0.04 0.02</span></span>
+<span id="cb9-11"><a href="#cb9-11" tabindex="-1"></a><span class="co">#&gt; 0.3     0.04      0.16 0.15 0.25 0.21</span></span></code></pre></div>
+<p>The first row (a = 0) is the null hypothesis, so it shows the true
+type I error probabilities, which should be close to 0.05.</p>
+<p>With <code>CI = TRUE</code> Monte Carlo standard errors and
+confidence intervals are added, and <code>plot_power()</code> draws the
+power curves (it needs the package ggplot2):</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a><span class="cf">if</span>(<span class="fu">requireNamespace</span>(<span class="st">&quot;ggplot2&quot;</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>))</span>
+<span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a>  <span class="fu">plot_power</span>(pwr, <span class="at">xname =</span> <span class="st">&quot;a&quot;</span>, <span class="at">Smooth =</span> <span class="cn">FALSE</span>)</span></code></pre></div>
+<p><img role="img" src="data:image/png;base64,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" /><!-- --></p>
+<p>Power estimates are reproducible: with the same <code>seed</code> the
+results are the same on any computer and for any number of cores.</p>
+</div>
+<div id="case-studies" class="section level2">
+<h2>Case studies</h2>
+<p>The package includes case studies for continuous bivariate and
+multivariate data and for discrete data:</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a><span class="fu">case.studies</span>(<span class="at">ReturnCaseNames =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a><span class="co">#&gt;  [1] &quot;Linear&quot;              &quot;Quadratic&quot;           &quot;Cubic&quot;              </span></span>
+<span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a><span class="co">#&gt;  [4] &quot;Exponential&quot;         &quot;SineLow&quot;             &quot;SineHigh&quot;           </span></span>
+<span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a><span class="co">#&gt;  [7] &quot;W&quot;                   &quot;Step&quot;                &quot;Circle&quot;             </span></span>
+<span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a><span class="co">#&gt; [10] &quot;Cross&quot;               &quot;Spiral&quot;              &quot;Heteroscedastic&quot;    </span></span>
+<span id="cb11-6"><a href="#cb11-6" tabindex="-1"></a><span class="co">#&gt; [13] &quot;Local&quot;               &quot;Checkerboard&quot;        &quot;GaussCopula&quot;        </span></span>
+<span id="cb11-7"><a href="#cb11-7" tabindex="-1"></a><span class="co">#&gt; [16] &quot;tCopula&quot;             &quot;ClaytonCopula&quot;       &quot;GumbelCopula&quot;       </span></span>
+<span id="cb11-8"><a href="#cb11-8" tabindex="-1"></a><span class="co">#&gt; [19] &quot;FrankCopula&quot;         &quot;tZeroCopula&quot;         &quot;DenseD2&quot;            </span></span>
+<span id="cb11-9"><a href="#cb11-9" tabindex="-1"></a><span class="co">#&gt; [22] &quot;SparseD2&quot;            &quot;QuadraticD2&quot;         &quot;RadialD2&quot;           </span></span>
+<span id="cb11-10"><a href="#cb11-10" tabindex="-1"></a><span class="co">#&gt; [25] &quot;tD2&quot;                 &quot;DenseD5&quot;             &quot;SparseD5&quot;           </span></span>
+<span id="cb11-11"><a href="#cb11-11" tabindex="-1"></a><span class="co">#&gt; [28] &quot;QuadraticD5&quot;         &quot;RadialD5&quot;            &quot;tD5&quot;                </span></span>
+<span id="cb11-12"><a href="#cb11-12" tabindex="-1"></a><span class="co">#&gt; [31] &quot;LinearDisc&quot;          &quot;QuadraticDisc&quot;       &quot;CubicDisc&quot;          </span></span>
+<span id="cb11-13"><a href="#cb11-13" tabindex="-1"></a><span class="co">#&gt; [34] &quot;ExponentialDisc&quot;     &quot;SineLowDisc&quot;         &quot;SineHighDisc&quot;       </span></span>
+<span id="cb11-14"><a href="#cb11-14" tabindex="-1"></a><span class="co">#&gt; [37] &quot;WDisc&quot;               &quot;StepDisc&quot;            &quot;CircleDisc&quot;         </span></span>
+<span id="cb11-15"><a href="#cb11-15" tabindex="-1"></a><span class="co">#&gt; [40] &quot;CrossDisc&quot;           &quot;SpiralDisc&quot;          &quot;HeteroscedasticDisc&quot;</span></span>
+<span id="cb11-16"><a href="#cb11-16" tabindex="-1"></a><span class="co">#&gt; [43] &quot;LocalDisc&quot;           &quot;CheckerboardDisc&quot;    &quot;GaussCopulaDisc&quot;    </span></span>
+<span id="cb11-17"><a href="#cb11-17" tabindex="-1"></a><span class="co">#&gt; [46] &quot;tCopulaDisc&quot;         &quot;ClaytonCopulaDisc&quot;   &quot;GumbelCopulaDisc&quot;   </span></span>
+<span id="cb11-18"><a href="#cb11-18" tabindex="-1"></a><span class="co">#&gt; [49] &quot;FrankCopulaDisc&quot;     &quot;tZeroCopulaDisc&quot;     &quot;Poisson&quot;            </span></span>
+<span id="cb11-19"><a href="#cb11-19" tabindex="-1"></a><span class="co">#&gt; [52] &quot;Binomial&quot;            &quot;LinearByLinear&quot;      &quot;HotCell&quot;            </span></span>
+<span id="cb11-20"><a href="#cb11-20" tabindex="-1"></a><span class="co">#&gt; [55] &quot;ZeroInflated&quot;</span></span></code></pre></div>
+<p>Each has one parameter for the strength of the dependence, with 0
+giving independence, and an alternative value for which the best method
+has a power of about 80% with n = 200 (see
+<code>?case.studies</code>):</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a>cs <span class="ot">&lt;-</span> <span class="fu">case.studies</span>(<span class="st">&quot;Spiral&quot;</span>)</span>
+<span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a>cs<span class="sc">$</span>description</span>
+<span id="cb12-3"><a href="#cb12-3" tabindex="-1"></a><span class="co">#&gt; [1] &quot;spiral with noise in both coordinates&quot;</span></span>
+<span id="cb12-4"><a href="#cb12-4" tabindex="-1"></a>cs<span class="sc">$</span>param_alt</span>
+<span id="cb12-5"><a href="#cb12-5" tabindex="-1"></a><span class="co">#&gt; [1] 0.000 0.913</span></span></code></pre></div>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a>d <span class="ot">&lt;-</span> cs<span class="sc">$</span><span class="fu">f</span>(cs<span class="sc">$</span>param_alt[<span class="dv">2</span>])</span>
+<span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a><span class="fu">plot</span>(d<span class="sc">$</span>x, d<span class="sc">$</span>y, <span class="at">xlab =</span> <span class="st">&quot;x&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;y&quot;</span>)</span></code></pre></div>
+<p><img role="img" src="data:image/png;base64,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" /><!-- --></p>
+<p><code>run.studies()</code> finds the power of the included methods,
+and of a new test, for the case studies:</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" tabindex="-1"></a><span class="fu">run.studies</span>(<span class="fu">c</span>(<span class="st">&quot;Linear&quot;</span>, <span class="st">&quot;Quadratic&quot;</span>, <span class="st">&quot;Circle&quot;</span>), <span class="at">TS =</span> TS, <span class="at">B =</span> <span class="dv">100</span>,</span>
+<span id="cb14-2"><a href="#cb14-2" tabindex="-1"></a>            <span class="at">maxProcessor =</span> <span class="dv">1</span>)</span>
+<span id="cb14-3"><a href="#cb14-3" tabindex="-1"></a><span class="co">#&gt; Running case study Linear ...</span></span>
+<span id="cb14-4"><a href="#cb14-4" tabindex="-1"></a><span class="co">#&gt; Case studies: 1 of 3 done, elapsed time 0 seconds, estimated time remaining 0 seconds</span></span>
+<span id="cb14-5"><a href="#cb14-5" tabindex="-1"></a><span class="co">#&gt; Running case study Quadratic ...</span></span>
+<span id="cb14-6"><a href="#cb14-6" tabindex="-1"></a><span class="co">#&gt; Case studies: 2 of 3 done, elapsed time 0 seconds, estimated time remaining 0 seconds</span></span>
+<span id="cb14-7"><a href="#cb14-7" tabindex="-1"></a><span class="co">#&gt; Running case study Circle ...</span></span>
+<span id="cb14-8"><a href="#cb14-8" tabindex="-1"></a><span class="co">#&gt; Case studies: 3 of 3 done, elapsed time 0 seconds, estimated time remaining 0 seconds</span></span>
+<span id="cb14-9"><a href="#cb14-9" tabindex="-1"></a><span class="co">#&gt; Average relative rank of each method over the case studies (1 = best):</span></span>
+<span id="cb14-10"><a href="#cb14-10" tabindex="-1"></a><span class="co">#&gt;        HHG       HSIC       dCor       Ball        CvM        BKR    TauStar </span></span>
+<span id="cb14-11"><a href="#cb14-11" tabindex="-1"></a><span class="co">#&gt;      0.756      0.711      0.700      0.667      0.611      0.578      0.567 </span></span>
+<span id="cb14-12"><a href="#cb14-12" tabindex="-1"></a><span class="co">#&gt;  Hoeffding         KS         MI    Pearson   Spearman SpearmanSq         xi </span></span>
+<span id="cb14-13"><a href="#cb14-13" tabindex="-1"></a><span class="co">#&gt;      0.511      0.489      0.467      0.422      0.411      0.378      0.378 </span></span>
+<span id="cb14-14"><a href="#cb14-14" tabindex="-1"></a><span class="co">#&gt;    Kendall </span></span>
+<span id="cb14-15"><a href="#cb14-15" tabindex="-1"></a><span class="co">#&gt;      0.356</span></span>
+<span id="cb14-16"><a href="#cb14-16" tabindex="-1"></a><span class="co">#&gt;           SpearmanSq Pearson Spearman Kendall Hoeffding    BKR TauStar    CvM</span></span>
+<span id="cb14-17"><a href="#cb14-17" tabindex="-1"></a><span class="co">#&gt; Linear          0.10  0.8498   0.8162  0.8132    0.7836 0.8231  0.8014 0.8014</span></span>
+<span id="cb14-18"><a href="#cb14-18" tabindex="-1"></a><span class="co">#&gt; Quadratic       0.05  0.0670   0.0680  0.0730    0.6190 0.5760  0.6140 0.6570</span></span>
+<span id="cb14-19"><a href="#cb14-19" tabindex="-1"></a><span class="co">#&gt; Circle          0.99  0.0180   0.0230  0.0060    0.0670 0.0540  0.0770 0.0690</span></span>
+<span id="cb14-20"><a href="#cb14-20" tabindex="-1"></a><span class="co">#&gt;               KS     xi   dCor   HSIC    HHG   Ball     MI</span></span>
+<span id="cb14-21"><a href="#cb14-21" tabindex="-1"></a><span class="co">#&gt; Linear    0.6601 0.1225 0.8162 0.6877 0.5534 0.5445 0.1265</span></span>
+<span id="cb14-22"><a href="#cb14-22" tabindex="-1"></a><span class="co">#&gt; Quadratic 0.4000 0.2170 0.6230 0.7060 0.7650 0.6950 0.3050</span></span>
+<span id="cb14-23"><a href="#cb14-23" tabindex="-1"></a><span class="co">#&gt; Circle    0.0920 0.1480 0.0780 0.4320 0.7610 0.6000 0.5250</span></span></code></pre></div>
+<p>With the default settings (n = 200, alpha = 0.05 and the included
+alternative parameters) the stored results of the included methods are
+used, so only the new test has to be run.</p>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
